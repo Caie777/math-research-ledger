@@ -20,7 +20,7 @@ exports.apply = function apply(ctx, { python: configuredPython } = {}) {
     return root;
   }
 
-  async function mount(agent, binding, python) {
+  async function mount(agent, binding, python, signal) {
     const previous = mounted.get(agent);
     if (previous) {
       if (previous.ledgerRoot !== binding.ledgerRoot) {
@@ -31,7 +31,7 @@ exports.apply = function apply(ctx, { python: configuredPython } = {}) {
     const record = { ledgerRoot: binding.ledgerRoot };
     // Importing the SDK and starting Python both happen only after a valid pointer.
     record.ready = Promise.resolve().then(async () => {
-      const command = python ?? await resolvePython(configuredPython);
+      const command = python ?? await resolvePython(configuredPython, signal);
       const mcp = require('@deepseek-ai/dsh-mcp-client');
       const fiber = agent.ctx.plugin(mcp, {
         serverName: 'math-research-ledger',
@@ -58,9 +58,9 @@ exports.apply = function apply(ctx, { python: configuredPython } = {}) {
   }
 
   // Exactly one local pointer lookup; no scan, ancestor lookup, init or Python on a miss.
-  ctx.on('agent/created', async ({ agent }) => {
+  ctx.on('agent/created', async ({ agent, signal }) => {
     const binding = readActivation(sessionRoot(agent));
-    if (binding) await mount(agent, binding);
+    if (binding) await mount(agent, binding, undefined, signal);
   });
 
   // Native composer command, not a model tool. Never infer consent from conversation text.

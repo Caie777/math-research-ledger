@@ -18,7 +18,7 @@ TEMPLATE = ROOT / "integrations/deepseek-harness/host-plugin"
 def test_native_host_manifest_and_runtime_only_configuration():
     meta = json.loads((TEMPLATE / "package.json").read_text("utf-8"))
     # Adapter-only patches do not require a Python runtime release.
-    assert meta["version"] == "1.5.2"
+    assert meta["version"] == "1.5.3"
     assert "activation.cjs" in meta["files"]
     assert meta["main"] == "index.cjs"
     assert meta["exports"]["."] == "./index.cjs"
@@ -32,7 +32,10 @@ def test_native_host_manifest_and_runtime_only_configuration():
     assert not meta.get("private") and "scripts" not in meta
     dsh_peers = "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5"
     assert meta["peerDependencies"]["@deepseek-ai/dsh-agent"] == dsh_peers
+    assert meta["peerDependencies"]["@deepseek-ai/dsh-home-paths"] == dsh_peers
     assert meta["peerDependencies"]["@deepseek-ai/dsh-mcp-client"] == dsh_peers
+    assert meta["dependencies"] == {"fflate": "0.8.2"}
+    assert {"dsh-plugin", "deepseek-harness"} <= set(meta["keywords"])
     assert meta["peerDependencies"]["@deepseek-ai/schemastery"] == "~3.18.5 || ~3.19.0"
     rows = yaml.safe_load((TEMPLATE / "cordis.patch.yml").read_text("utf-8"))
     assert len(rows) == len(rows[0]["insert"]) == 1
@@ -68,6 +71,7 @@ def test_actual_public_host_tarball_has_no_local_runtime_or_state(tmp_path):
                 "index.cjs",
                 "activation.cjs",
                 "runtime.cjs",
+                "managed-runtime.cjs",
                 "package.json",
                 "cordis.patch.yml",
                 "README.md",

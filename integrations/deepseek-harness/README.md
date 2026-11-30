@@ -11,13 +11,18 @@ immutable `agent.session.header.cwd`. A serial `agent/created` listener
 awaits the scoped official MCP client before Agent creation returns. No workspace
 is selected at installation and no model argument can select another Ledger.
 
-For standard online installation, add `dsh-math-research-ledger-host` by npm package
-name through DSH Plugins and install `math-research-ledger[mcp]` from PyPI in a
-separate Python environment. Before the first registry publication, or for offline
-installation, use the public GitHub Release Host `.tgz` and wheel. The Host
-finds Python on its PATH or uses an optional local Profile `python` override.
-See the [Host guide](host-plugin/README.md) for supported runtime versions, the
-one-time migration from link/tarball to registry updates, and uninstall.
+The standard online setup for the bundle with managed runtime is DSH Plugins:
+install `dsh-math-research-ledger-host` from an npm-backed community listing or by
+package name. On first Ledger activation the Host prepares an isolated, pinned
+Python runtime without a terminal command. For offline use, an explicit Python
+Profile override and GitHub Release artifacts remain available. See the [Host guide](host-plugin/README.md)
+for network requirements, migration from link/tarball to registry updates, and uninstall.
+
+For catalog maintainers, use the public npm package above, not the fallback or
+repository root. The bundle declares `dsh.bundle.patch`, `engines.dsh`, a repository
+subdirectory, and `dsh-plugin` / `deepseek-harness` npm keywords; the GitHub repo has
+`dsh-plugin`. DSH Discover uses configured third-party indexes, not a built-in global
+catalog. Topics and metadata make discovery possible but do not guarantee listing.
 
 ### Why two installation candidates can appear
 
@@ -80,7 +85,7 @@ See the [Problem lifecycle contract](../../docs/problem-lifecycle.md) and the [a
 
 ### Prepare and install fallback
 
-Use the matching 1.5.2 wheel or build it with `python -m build --wheel`.
+Use the matching 1.5.3 wheel or build it with `python -m build --wheel`.
 Published packages are available from
 [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases). Run preparation from the matching checkout or extracted source archive
 with an existing initialized research workspace:

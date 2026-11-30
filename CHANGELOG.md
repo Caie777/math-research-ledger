@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-11-30
+
+- Prepare the DSH Host's isolated Python environment on first Ledger activation.
+  Pin verified Astral uv 0.13.9, CPython 3.12, and the matching Ledger Core/MCP
+  release; no system Python, uv, or manual pip step is required on the managed path.
+- Keep runtime data under DSH home, preserve the manual Python override, and allow
+  retry after interrupted downloads or failed preparation without changing the
+  workspace's activation metadata. Unactivated workspaces do not prepare a runtime.
+- Add registry discovery metadata and verify the managed runtime module in the
+  GitHub release workflow. See the [release notes](docs/releases/v1.5.3.md).
+
 ## [1.5.2] - 2026-11-27
 
 ### Changed

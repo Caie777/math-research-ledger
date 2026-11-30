@@ -117,8 +117,10 @@ jobs:
                   raise SystemExit('Host manifest does not match the tagged public package')
               patch = manifest['dsh']['bundle']['patch'].removeprefix('./')
               directory = Path('integrations/deepseek-harness/host-plugin')
-              if archive.extractfile('package/' + patch).read() != (directory / patch).read_bytes():
-                  raise SystemExit('Bundle patch does not match the tagged source')
+              managed_module = 'managed-runtime.cjs'
+              for name in [patch, *([managed_module] if managed_module in manifest['files'] else [])]:
+                  if archive.extractfile('package/' + name).read() != (directory / name).read_bytes():
+                      raise SystemExit(f'Host file does not match the tagged source: {name}')
 
           if os.environ['TARGET'] == 'npm':
               try:

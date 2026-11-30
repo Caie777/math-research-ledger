@@ -1,12 +1,10 @@
 'use strict';
 
-const fs = require('node:fs/promises');
 const path = require('node:path');
 const childProcess = require('node:child_process');
 
 const PYTHON_FLAGS = ['-I', '-B'];
 const runtimeRequirement = 'math-research-ledger[mcp]>=1.5.0,<1.6';
-const executableName = process.platform === 'win32' ? 'python.exe' : 'python3';
 const probe = [
   'import re, sys',
   "if sys.version_info < (3, 11): sys.exit('Python 3.11 or newer is required')",
@@ -23,7 +21,7 @@ function runtimeError(reason, cause) {
     + `Use a working Python 3.11+ environment and run its python -m pip install --upgrade "${runtimeRequirement}" `
     + '(or install a compatible GitHub Release wheel with [mcp]). '
     + 'Set the Host plugin’s python setting to that absolute executable path, '
-    + 'or clear it to use the DSH Host PATH. Recreate a moved venv instead of copying it.', { cause });
+    + 'or clear it to use the managed runtime. Recreate a moved venv instead of copying it.', { cause });
   error.code = 'MRL_RUNTIME_UNAVAILABLE';
   return error;
 }
@@ -33,24 +31,6 @@ function absolute(filename) {
     && (process.platform !== 'win32' || !/^[\\/](?![\\/])/u.test(filename));
 }
 
-async function fromPath(signal) {
-  for (const entry of (process.env.PATH || '').split(path.delimiter)) {
-    signal?.throwIfAborted();
-    const directory = entry.replace(/^"(.*)"$/u, '$1');
-    // Never resolve relative entries or use the Agent's cwd as an executable search path.
-    if (!absolute(directory)) continue;
-    const filename = path.join(directory, executableName);
-    try {
-      if (!(await fs.stat(filename)).isFile()) continue;
-      await fs.access(filename, fs.constants.X_OK);
-      return filename; // Do not realpath a venv executable to its base interpreter.
-    } catch (error) {
-      if (!['ENOENT', 'ENOTDIR', 'EACCES', 'EPERM'].includes(error.code)) throw error;
-    }
-  }
-  throw runtimeError(`No ${executableName} found in the DSH Host PATH.`);
-}
-
 async function resolvePython(configured, signal) {
   signal?.throwIfAborted();
   if (configured && !absolute(configured)) {
@@ -58,7 +38,7 @@ async function resolvePython(configured, signal) {
   }
   // An explicit local choice is authoritative; a stale setting never silently
   // falls through to a different environment. Do not cache success or failure.
-  const filename = configured || await fromPath(signal);
+  const filename = configured || await require('./managed-runtime.cjs').resolveManagedPython(PYTHON_FLAGS, signal);
   let status;
   try {
     status = await new Promise((resolve, reject) => {
@@ -71,7 +51,7 @@ async function resolvePython(configured, signal) {
     });
   } catch (error) {
     signal?.throwIfAborted();
-    const source = configured ? 'Configured Python' : 'Python on the DSH Host PATH';
+    const source = configured ? 'Configured Python' : 'Managed Python';
     throw runtimeError(`${source} (${filename}) could not start or import the Ledger CLI and MCP dependencies.`, error);
   }
   if (status === 'MRL_RUNTIME_READY') return filename;

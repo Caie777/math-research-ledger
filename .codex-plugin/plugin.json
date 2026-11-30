@@ -1,6 +1,6 @@
 {
   "name": "math-research-ledger",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Persistent research memory, context, dependencies and verification for mathematical research agents.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

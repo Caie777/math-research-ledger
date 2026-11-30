@@ -12,10 +12,9 @@ reconstructing it from chat. Core services and the MCP contract remain Harness-n
 
 [中文说明](README.zh-CN.md) · [Changelog](CHANGELOG.md)
 
-**1.5.2 — Standard registry distribution preparation.** This release is available
-on GitHub first. It prepares npm-based DSH Host updates and a PyPI installation path,
-and accepts compatible stable 1.5.x Python runtimes. Workspace binding, the eleven
-MCP tools, and research data are unchanged. See the [release notes](docs/releases/v1.5.2.md).
+**1.5.3 — Managed Python for DSH.** On first Ledger activation, the Host prepares
+an isolated, version-pinned Python environment. Workspace binding, the eleven MCP
+tools, and research data are unchanged. See the [release notes](docs/releases/v1.5.3.md).
 
 ## Why keep a research ledger?
 
@@ -46,7 +45,13 @@ External research agent (DSH / other MCP clients)
 
 ## Five-minute quickstart
 
-Requires **Python 3.11+**. Install from PyPI once the registry release is available:
+**DSH:** Add `dsh-math-research-ledger-host` by npm package name or choose its npm
+listing in a community index. Enable it and follow [Activating Ledger](#enabling-ledger-in-dsh).
+Use Host v1.5.3 or newer for automatic Python setup. If the npm update is not yet
+available, wait for registry publication; the GitHub tarball can use a compatible
+manual interpreter in the meantime. See the [Host guide](integrations/deepseek-harness/host-plugin/README.md).
+
+**Standalone CLI or MCP:** Use Python 3.11+ and install from PyPI:
 
 ```powershell
 python -m venv .venv
@@ -63,14 +68,8 @@ It creates empty state, `workspace.yaml` and research `AGENTS.md`, preserves exi
 instructions and ordinary files, and creates no demonstration research objects.
 The `create-problem` command above creates the Problem you explicitly request.
 
-Before registry publication or for offline use, download a wheel and the Host `.tgz`
-from [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases).
-Install the wheel with `[mcp]` in place of the PyPI package.
-For DSH, add `dsh-math-research-ledger-host` by npm package name when available,
-following the [Host setup guide](integrations/deepseek-harness/host-plugin/README.md).
-Enable it in the selected Profile and create/resume an Agent at your research root.
-Installation and enablement are separate; this recommendation does not deploy it for
-you. Ordinary projects can leave it disabled. If you specifically need Codex, use its
+For offline installation, download a wheel from [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases)
+and bring its dependencies. If you specifically need Codex, use its
 [Tier 2 compatibility guide](docs/codex-mcp.md). A standalone MCP client can launch
 `math-research-ledger-mcp --workspace '<research-workspace>'` over stdio.
 MCP never initializes missing state. CLI aliases `smr`, `math-research` and `smr-mcp`

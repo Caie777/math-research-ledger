@@ -12,9 +12,8 @@ Harness-neutral；DSH 是主要支持、测试和文档化的 Harness，其他�
 
 [English](README.md) · [更新记录](CHANGELOG.md)
 
-**1.5.2 — npm / PyPI 标准化分发准备。** 本版先在 GitHub 发布，为 DSH 原生 npm 更新和 PyPI 安装做准备。
-Host 支持稳定的 1.5.x Python runtime；Agent 作用域、十一个 MCP 工具和研究数据不变。
-详见 [1.5.2 发布说明](docs/releases/v1.5.2.md)。
+**1.5.3 — DSH 托管 Python。** Host 在首次激活 Ledger 时自动准备隔离、版本锁定的 Python 环境。
+Agent 作用域、十一个 MCP 工具和研究数据不变。详见 [1.5.3 发布说明](docs/releases/v1.5.3.md)。
 
 ## 为什么需要研究 Ledger？
 
@@ -29,7 +28,11 @@ Ledger 将 Problem、Claim、Gap、证明、反例、失败尝试及其来源、
 
 ## 五分钟开始
 
-需要 **Python 3.11+**。registry 首次发布后，标准安装方式是从 PyPI 安装：
+**DSH 用户：**在插件页按 npm 包名添加 `dsh-math-research-ledger-host`，或从社区索引选择其 npm 条目。
+启用插件后，在研究目录按[下文](#在-dsh-中启用-ledger)激活 Ledger。v1.5.3 起 Host 可自动准备 Python。
+如 npm 尚未提供更新，可等 registry 发布，或先使用 GitHub 包与兼容的手动解释器。见 [Host 安装指南](integrations/deepseek-harness/host-plugin/README.md)。
+
+**独立 CLI / MCP 用户：**需要 Python 3.11+，从 PyPI 安装：
 
 ```powershell
 python -m venv .venv
@@ -44,11 +47,8 @@ macOS/Linux 用 `source .venv/bin/activate` 激活，并换成自己的研究目
 workspace 必须在工具仓库之外，由用户显式初始化。init 创建空状态、workspace.yaml、研究 AGENTS.md，
 保留已有指令和普通文件，不创建 demo 研究对象。上面的 create-problem 创建用户显式指定的问题。
 
-首次 registry 发布前或需要离线安装时，从 [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases)
-下载 wheel 和 Host `.tgz`，通过目标 Python 安装 wheel 的 `[mcp]` extra。
-npm 包上线后，在 DSH 插件页按包名添加 `dsh-math-research-ledger-host`；旧 link/tgz 用户需要先移除旧 Host。
-具体步骤见 [DSH Host 安装指南](integrations/deepseek-harness/host-plugin/README.md)。启用后在研究根目录创建或恢复 Agent。
-安装与启用是两步；默认安装建议不代表已经替用户部署。普通项目可关闭。
+需要离线安装时，从 [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases) 下载 wheel，
+并准备相应依赖。
 仅需要 Codex 时参阅 [Tier 2 兼容指南](docs/codex-mcp.md)。独立 MCP client 可用 stdio 启动
 `math-research-ledger-mcp --workspace '<research-workspace>'`，MCP 不会初始化缺失的工作区。
 兼容 CLI 别名 `smr`、`math-research`、`smr-mcp` 和 Python import `math_research` 保留。

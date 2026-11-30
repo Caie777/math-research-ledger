@@ -1,6 +1,6 @@
 # Development and release gates
 
-Release documentation for MathResearch Ledger **1.5.2**, updated 2026-11-27;
+Release documentation for MathResearch Ledger **1.5.3**, updated 2026-11-30;
 support policy established 2026-10-30. **Protocol-neutral, DSH-first, other Harnesses
 on demand.** The standard MCP server and deterministic services are shared, while
 DeepSeek Harness is the primary supported and tested Host. Its official UI name is
@@ -44,12 +44,13 @@ checks, but it is not by itself a release-runner development environment. Refres
 matching deployed wheels/packages and start new sessions/restart before adopting a
 new implementation; do not replace runtimes underneath active research sessions.
 
-## v1.5.2 verification scope
+## v1.5.3 verification scope
 
-The [v1.5.2 registry preparation release](releases/v1.5.2.md) reuses the targeted
-Host and packaging checks. This release verifies the final archive bytes and
-runs the registry workflow in `verify-only` mode. Full pytest and the DSH gate
-below are intentionally not run; no real Profile or Ledger is accessed.
+The [v1.5.3 managed runtime release](releases/v1.5.3.md) reuses earlier Host
+checks, verifies retry behavior with a synthetic workspace, checks the final
+archive bytes, and runs the registry workflow in `verify-only` mode. Full pytest
+and the DSH gate below are intentionally not run; no real Profile or Ledger is
+accessed.
 
 ## Baseline development checks
 
@@ -182,8 +183,10 @@ One-time maintainer setup (public consumers need no registry accounts):
    tarball** (not the working directory), for example
    `npm publish ./dsh-math-research-ledger-host-<version>.tgz --access public`.
    Then in the npm package settings add a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/)
-   for the same owner, repository and workflow, with environment `npm`. If the
-   package already exists under your ownership, skip the interactive bootstrap.
+   for GitHub user `Caie777`, repository `math-research-ledger`, workflow filename
+   `publish-registries.yml`, and environment `npm`. If the package already exists
+   under your ownership (as it does for v1.5.3), skip the interactive bootstrap.
+   If prompted for allowed actions, select direct `npm publish`, not staging-only.
 4. For later releases, run `pypi` and then `npm` for the same tag. Do not rerun
    `npm` for a version already bootstrapped interactively. No long-lived registry
    tokens are needed by the workflow. Leave the opt-in variable unset until
