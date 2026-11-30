@@ -185,5 +185,5 @@ jobs:
         run: |
           set -euo pipefail
           npm install --global npm@11.19.0 --ignore-scripts --registry=https://registry.npmjs.org/
-          npm publish "dist/dsh-math-research-ledger-host-${TAG#v}.tgz" \
+          npm publish "./dist/dsh-math-research-ledger-host-${TAG#v}.tgz" \
             --registry=https://registry.npmjs.org/ --access public --ignore-scripts
