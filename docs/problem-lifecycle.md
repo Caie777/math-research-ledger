@@ -35,6 +35,34 @@ also has the existing authority/version/freshness navigation.
 `research_get_object` reads the Problem statement, target and labelled project metadata
 through its existing pagination. New and semantically revised statements are provisional.
 
+## Record academic background and choose research directions
+
+Use the existing optional `summary` (up to 1,000 characters) for concise, dated
+natural-language notes from research you have actually done. Examples include the
+original conjecture and citation, the latest solution status you could establish,
+recent papers or repositories, and overlap with the proposed route. Add locatable
+references in `source_refs` when useful (for example, author, title and DOI or URL).
+There is no required template and no requirement to search before creating a Problem.
+
+Use `research_status` to shortlist saved Problems by their refs, then read candidates
+with paginated `research_get_object`. The background is in the Problem's project
+metadata, not the status list; a bounded `research_context_packet` may omit it.
+Prefer classic public questions that still appear open, weighing mathematical value,
+prior progress, tractability and overlap with current public work. This is an
+advisory preference, not a ranking rule; newer and original questions remain valid.
+Refresh a few candidates when needed for a decision, not the entire library.
+
+If a search yields material new information, read the current summary and citations
+first. Send a merged `summary` and, if needed, a merged `source_refs` to
+`research_update_problem` with `revision_kind="metadata"` (the default). Supplied
+fields replace their previous values. Preserve useful history, correct superseded
+judgments, and omit `statement` and `primary_target` for a background-only edit.
+Distinguish no search, a search with no findings, related work found, and a solution
+supported by clear evidence. No public work found does not mean nobody is working on
+it. Leave unvisited Problems alone; a date marks the search, not a current guarantee
+or freshness input. External solution status does not automatically change the
+Problem's lifecycle or any Claim's authority, verification or Human Accept status.
+
 ## Bind an existing primary Claim
 
 Use the existing MCP tool

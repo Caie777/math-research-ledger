@@ -12,9 +12,10 @@ reconstructing it from chat. Core services and the MCP contract remain Harness-n
 
 [中文说明](README.zh-CN.md) · [Changelog](CHANGELOG.md)
 
-**1.5.3 — Managed Python for DSH.** On first Ledger activation, the Host prepares
-an isolated, version-pinned Python environment. Workspace binding, the eleven MCP
-tools, and research data are unchanged. See the [release notes](docs/releases/v1.5.3.md).
+**1.5.4 — Academic background and topic selection.** Agent guidance now explains
+how to record dated findings from public sources in existing Problem metadata and use them
+to choose what to study. The eleven MCP tools and research data semantics are unchanged.
+See the [release notes](docs/releases/v1.5.4.md).
 
 ## Why keep a research ledger?
 

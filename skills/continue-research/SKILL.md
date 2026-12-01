@@ -14,6 +14,28 @@ reopen an explicit Problem. Changes to statement/primary_target require
 `revision_kind="semantic"`; preview first. Closed/resolved is project lifecycle,
 not verification or acceptance. Do not turn lifecycle changes into Claim authority.
 
+## Academic background and topic selection
+
+When asked to choose a research direction, prefer classic public questions that still
+appear open, weighing mathematical value, existing progress, tractability and overlap
+with recent public work. This is a preference, not a ranking rule or a reason to
+exclude newer or original questions. Use `research_status` to shortlist saved
+Problems and page through `research_get_object` for the candidates' project metadata;
+context packets may omit it. Refresh the public evidence for a few candidates when
+it would affect the choice, not on every read or across the whole library.
+
+At creation or after a useful new search, keep concise dated findings in `summary`
+and locatable citations in `source_refs` when useful. Record what you actually
+learned: original source, apparent solution status, related papers or repositories,
+or overlap with the proposed route. No template or extra search is required. Read
+and merge the existing text and citations before updating: preserve useful history,
+correct outdated claims, and leave the mathematical statement and target unchanged.
+Distinguish not searched, searched without finding, related work found, and a
+solution supported by clear evidence. Finding nothing public does not mean no one is
+working on it. Leave unvisited Problems alone. Dates are not freshness signals, and
+external solution status does not automatically change lifecycle, Claim authority,
+verification, or Human Accept.
+
 Omit `workspace` normally: the server session is pinned at startup. The optional
 compatibility field can only assert the same resolved root; it cannot select another
 Ledger. On NO_WORKSPACE, explain that the startup root has no initialized Ledger;

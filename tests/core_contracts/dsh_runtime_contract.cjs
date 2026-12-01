@@ -126,7 +126,7 @@ function agentAt(cwd) {
   assert.equal(launches[0].command, newPython);
   assert.equal(launches[0].cwd, nested);
   const uvCall = uvCalls.at(-1);
-  assert.deepEqual(uvCall.args.slice(0, 12), ['--no-config', 'tool', 'run', '--isolated', '--managed-python', '--python', '3.12', '--default-index', 'https://pypi.org/simple', '--from', 'math-research-ledger[mcp]==1.5.3', 'python']);
+  assert.deepEqual(uvCall.args.slice(0, 12), ['--no-config', 'tool', 'run', '--isolated', '--managed-python', '--python', '3.12', '--default-index', 'https://pypi.org/simple', '--from', 'math-research-ledger[mcp]==1.5.4', 'python']);
   assert.equal(uvCall.options.cwd, managed);
   assert.equal(uvCall.options.env.UV_CACHE_DIR, path.join(managed, 'cache'));
   assert.equal(uvCall.options.env.UV_PYTHON_INSTALL_DIR, path.join(managed, 'python'));

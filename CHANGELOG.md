@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-01
+
+- Document how to record dated academic background and public research findings in
+  the existing Problem `summary` and `source_refs`, and how to use them when
+  creating, resuming, or shortlisting Problems.
+- Clarify that original citations, open-status findings and overlap assessments
+  are advisory metadata, not changes to mathematical versions, dependency
+  freshness, lifecycle, verification, or acceptance.
+- Align the DSH managed Python runtime with `math-research-ledger[mcp]==1.5.4`.
+  No schema, tool contract, or research-data migration is required.
+
+See the [release notes](docs/releases/v1.5.4.md).
+
 ## [1.5.3] - 2026-11-30
 
 - Prepare the DSH Host's isolated Python environment on first Ledger activation.

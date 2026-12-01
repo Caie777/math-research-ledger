@@ -39,6 +39,19 @@ is absent from this MCP surface: a workflow boundary, not authentication or sand
 against arbitrary local code or filesystem access. Stale is derived current state; preserve
 historical receipts. Missing workspace requires explicit human initialization, never auto-init.
 Register new research lines only with research_create_problem, not unknown Episode IDs.
+When proposing directions, favor classic public questions that still appear open, weighing
+mathematical value, existing progress, tractability, and overlap with recent public work.
+This is a preference, not a ranking rule or a reason to exclude newer or original questions.
+Use status to shortlist saved Problems and get_object to read their dated project metadata;
+refresh public research for a few candidates only when useful. Do not recheck on every read.
+When creating or revisiting a Problem, record material findings you actually obtained in its
+optional summary (date, original citation, apparent solution status, related work or overlap as
+available); use source_refs for locatable references when useful. For updates, merge with the
+existing summary, preserve useful history, correct outdated judgments and leave statement and
+target intact. Distinguish not searched, searched without finding, related work found, and a
+solution supported by clear evidence. No public result found does not mean no one is working on
+it. Dated observations are not current guarantees or dependency freshness inputs. Do not close
+Problems, accept Claims or change verification on the basis of external findings alone.
 Problem active/paused/closed is project lifecycle, never verification or human acceptance.
 Changing statement/primary_target requires explicit revision_kind=semantic; preview first.
 """

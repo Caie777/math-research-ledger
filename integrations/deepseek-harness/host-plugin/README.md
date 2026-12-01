@@ -16,8 +16,9 @@ on PyPI; before that, use a compatible manual interpreter.
 
 Open your research workspace and [enable Ledger](#use). On first activation, the
 Host verifies and caches the pinned Astral uv executable, then uses `uv tool run`
-to prepare isolated CPython 3.12 with the exact matching Core release (`math-research-ledger[mcp]==1.5.3` for this Host). Existing
-workspaces with valid activation pointers do this automatically when a new Agent
+to prepare isolated CPython 3.12 with the exact matching Core release
+(`math-research-ledger[mcp]==1.5.4` for this Host). Existing workspaces with valid
+activation pointers do this automatically when a new Agent
 starts. No system Python, uv, terminal command, or install-script approval is
 required on supported platforms (Windows, macOS and Linux, x64/arm64). DSH plugin
 installation/updates still require their normal UI confirmation.

@@ -144,17 +144,22 @@ SCHEMAS: dict[str, type[Arguments]] = {
 DESCRIPTIONS = {
     "research_create_problem": (
         "Explicitly register a new active Problem with title, statement and primary_target "
-        "mathematical text. Use dry_run=true first; preview IDs are not reserved. Each real "
-        "call allocates a new ID, even with the same title. Does not initialize missing "
-        "workspaces, create Claims or grant verification/acceptance."
+        "mathematical text. If you already investigated the literature or public work, put "
+        "concise dated findings in optional summary and identifiable citations in source_refs "
+        "as useful. No extra survey is required. Use dry_run=true first; preview IDs are not "
+        "reserved. Each real call allocates a new ID, even with the same title. Does not "
+        "initialize missing workspaces, create Claims or grant verification/acceptance."
     ),
     "research_update_problem": (
         "Update an explicit Problem's metadata or active/paused/closed lifecycle. Closing "
         "requires closure_kind and closure_reason; resolution_refs are advisory object links. "
         "statement/primary_target/primary_claim_id require revision_kind='semantic'; bind an "
         "exact current Claim in this Problem, including provisional/unverified Claims. "
-        "Metadata never changes "
-        "mathematical versions. Preview with dry_run=true; optionally pin expected_version. "
+        "For new findings about public research, read the Problem with research_get_object, "
+        "merge dated findings into summary, and update only metadata. summary and source_refs "
+        "replace their previous values when supplied; retain useful text and citations. "
+        "Metadata does not change mathematical versions. Preview with dry_run=true; optionally "
+        "pin expected_version. "
         "Does not verify, accept or promote any Claim; no deletion."
     ),
     "research_status": (
@@ -162,6 +167,8 @@ DESCRIPTIONS = {
         "stands. Returns paginated Problem/object references and authority/check/freshness "
         "summaries. Follow with research_context_packet before substantial work. Do not use "
         "omitted problem_id as an implicit .current selection; choose a Problem explicitly. "
+        "For shortlisting Problems, use problem_summaries and read candidate refs with "
+        "research_get_object for dated academic background in their project metadata. "
         "Do not use this as full research context or as a substitute for checking originals."
     ),
     "research_search": (

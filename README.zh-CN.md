@@ -12,8 +12,8 @@ Harness-neutral；DSH 是主要支持、测试和文档化的 Harness，其他�
 
 [English](README.md) · [更新记录](CHANGELOG.md)
 
-**1.5.3 — DSH 托管 Python。** Host 在首次激活 Ledger 时自动准备隔离、版本锁定的 Python 环境。
-Agent 作用域、十一个 MCP 工具和研究数据不变。详见 [1.5.3 发布说明](docs/releases/v1.5.3.md)。
+**1.5.4 — 学术背景与选题指导。** Agent 可在已有 Problem 元数据中记录带日期的公开研究发现，供恢复和选题参考。
+十一个 MCP 工具和研究数据语义不变。详见 [1.5.4 发布说明](docs/releases/v1.5.4.md)。
 
 ## 为什么需要研究 Ledger？
 
