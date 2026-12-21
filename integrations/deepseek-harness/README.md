@@ -1,7 +1,7 @@
 # DeepSeek Harness
 
 The recommended installation is the [Agent Host plugin](host-plugin/README.md)
-(**MathResearch Ledger for DSH**, DSH 0.2.x). Product policy is **Protocol-neutral,
+(**MathResearch Ledger for DSH**, DSH `0.2.x || ^0.3.0-rc.4`). Product policy is **Protocol-neutral,
 DSH-first, other Harnesses on demand**: standard MCP is retained, Codex is
 best-effort compatibility, and the config-only Bundle is a separate manual,
 single-workspace fallback. There is no Core/MCP or research-schema migration.
@@ -85,7 +85,7 @@ See the [Problem lifecycle contract](../../docs/problem-lifecycle.md) and the [a
 
 ### Prepare and install fallback
 
-Use the matching 1.5.4 wheel or build it with `python -m build --wheel`.
+Use the matching 1.5.5 wheel or build it with `python -m build --wheel`.
 Published packages are available from
 [GitHub Releases](https://github.com/Caie777/math-research-ledger/releases). Run preparation from the matching checkout or extracted source archive
 with an existing initialized research workspace:

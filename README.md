@@ -12,10 +12,9 @@ reconstructing it from chat. Core services and the MCP contract remain Harness-n
 
 [中文说明](README.zh-CN.md) · [Changelog](CHANGELOG.md)
 
-**1.5.4 — Academic background and topic selection.** Agent guidance now explains
-how to record dated findings from public sources in existing Problem metadata and use them
-to choose what to study. The eleven MCP tools and research data semantics are unchanged.
-See the [release notes](docs/releases/v1.5.4.md).
+**1.5.5 — DSH 0.3 compatibility.** Update `dsh-math-research-ledger-host` in
+DSH Plugins once the npm release is available. DSH 0.2.x remains supported.
+See the [release notes](docs/releases/v1.5.5.md).
 
 ## Why keep a research ledger?
 

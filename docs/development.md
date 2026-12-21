@@ -1,6 +1,6 @@
 # Development and release gates
 
-Release documentation for MathResearch Ledger **1.5.4**, updated 2026-12-01;
+Release documentation for MathResearch Ledger **1.5.5**, updated 2026-12-21;
 support policy established 2026-10-30. **Protocol-neutral, DSH-first, other Harnesses
 on demand.** The standard MCP server and deterministic services are shared, while
 DeepSeek Harness is the primary supported and tested Host. Its official UI name is
@@ -44,12 +44,13 @@ checks, but it is not by itself a release-runner development environment. Refres
 matching deployed wheels/packages and start new sessions/restart before adopting a
 new implementation; do not replace runtimes underneath active research sessions.
 
-## v1.5.4 verification scope
+## v1.5.5 verification scope
 
-The [v1.5.4 guidance release](releases/v1.5.4.md) reuses the completed targeted
-Problem and MCP tests. Release verification checks the final archives and runs the
-registry workflow in `verify-only` mode. No full pytest, DSH live acceptance, or
-real Ledger access is included.
+The [v1.5.5 compatibility release](releases/v1.5.5.md) targets DSH 0.3.0-rc.4.
+Run the release gate with synthetic workspaces and the installed DSH runtime.
+Check the Host manifest with `integrations/deepseek-harness/compatibility-smoke.cjs`
+using that same runtime and modules. Verify GitHub assets before publishing
+PyPI and then npm. Do not substitute a local plugin installation for this channel.
 
 ## Baseline development checks
 

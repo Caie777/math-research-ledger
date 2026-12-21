@@ -61,12 +61,11 @@ def verify_dsh_evidence(output: Path, *, readonly: bool) -> str:
     report = json.loads(reports[0].read_text("utf-8"))
     cases = report.get("cases", {})
     dsh = report.get("dsh")
-    # DSH is intentionally supported across the whole 0.2 series; this is not a
-    # per-RC allowlist. Activation smoke covers the absence/default/custom/
-    # rejected/no-ancestor/global cases and, when opted in, the real pointer.
+    # The Host manifest owns the exact compatibility range. The smoke covers
+    # absence/default/custom/rejected/no-ancestor/global activation cases.
     if (
         not isinstance(dsh, str)
-        or not dsh.startswith("0.2.")
+        or not dsh.startswith(("0.2.", "0.3."))
         or report.get("model_called") is not False
         or len(cases) < 6
         or not all(case.get("passed") is True for case in cases.values())

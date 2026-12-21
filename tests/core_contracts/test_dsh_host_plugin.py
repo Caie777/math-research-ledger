@@ -18,7 +18,7 @@ TEMPLATE = ROOT / "integrations/deepseek-harness/host-plugin"
 def test_native_host_manifest_and_runtime_only_configuration():
     meta = json.loads((TEMPLATE / "package.json").read_text("utf-8"))
     # Adapter-only patches do not require a Python runtime release.
-    assert meta["version"] == "1.5.4"
+    assert meta["version"] == "1.5.5"
     assert "activation.cjs" in meta["files"]
     assert meta["main"] == "index.cjs"
     assert meta["exports"]["."] == "./index.cjs"
@@ -26,17 +26,17 @@ def test_native_host_manifest_and_runtime_only_configuration():
         locale = json.loads((TEMPLATE / f"locale/{language}.json").read_text("utf-8"))
         assert locale["meta"]["title"] == "MathResearch Ledger for DSH"
     assert meta["dsh"]["bundle"]["patch"] == "./cordis.patch.yml"
-    assert meta["engines"]["dsh"] == "0.2.x"
+    assert meta["engines"]["dsh"] == "0.2.x || ^0.3.0-rc.4"
     assert meta["repository"]["directory"] == "integrations/deepseek-harness/host-plugin"
     assert meta["publishConfig"] == {"access": "public", "registry": "https://registry.npmjs.org/"}
     assert not meta.get("private") and "scripts" not in meta
-    dsh_peers = "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5"
+    dsh_peers = "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5 || ^0.3.0-rc.4"
     assert meta["peerDependencies"]["@deepseek-ai/dsh-agent"] == dsh_peers
     assert meta["peerDependencies"]["@deepseek-ai/dsh-home-paths"] == dsh_peers
     assert meta["peerDependencies"]["@deepseek-ai/dsh-mcp-client"] == dsh_peers
     assert meta["dependencies"] == {"fflate": "0.8.2"}
     assert {"dsh-plugin", "deepseek-harness"} <= set(meta["keywords"])
-    assert meta["peerDependencies"]["@deepseek-ai/schemastery"] == "~3.18.5 || ~3.19.0"
+    assert meta["peerDependencies"]["@deepseek-ai/schemastery"] == "~3.18.5 || ~3.19.0 || ~3.20.1"
     rows = yaml.safe_load((TEMPLATE / "cordis.patch.yml").read_text("utf-8"))
     assert len(rows) == len(rows[0]["insert"]) == 1
     row = rows[0]["insert"][0]
@@ -161,7 +161,7 @@ def test_actual_dsh_agent_factory_acceptance(tmp_path):
     )
     assert result.returncode == 0, result.stdout[-2000:] + result.stderr[-2000:]
     report = json.loads((out / "acceptance.json").read_text("utf-8"))
-    assert report["dsh"].startswith("0.2.") and not report["model_called"]
+    assert report["dsh"].startswith(("0.2.", "0.3.")) and not report["model_called"]
     # Workspace-gated activation: no tools, process or state without a pointer.
     expected_cases = {
         "absence_no_tools_no_process_no_state",

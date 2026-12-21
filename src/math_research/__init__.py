@@ -1,3 +1,3 @@
 """Structured memory and retrieval for long-horizon mathematical research."""
 
-__version__ = "1.5.4"
+__version__ = "1.5.5"

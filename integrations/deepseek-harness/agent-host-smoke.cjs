@@ -62,7 +62,8 @@ async function gone(list) {
   const handles = [];
   let host;
   let serial = 0;
-  const names = agent => ctx.tools.schemas(agent).map(t => t.name).filter(n => n.startsWith('mcp__math-research-ledger__')).sort();
+  const names = agent => (ctx.tools.schemas?.(agent) ?? ctx.tools.getAll(agent))
+    .map(t => t.name).filter(n => n.startsWith('mcp__math-research-ledger__')).sort();
   const create = async root => {
     const handle = await ctx.agents.create({ sessionId: 'fixture-' + (++serial), meta: root ? { cwd: root } : {}, agentOptions: { provider: 'no-network', model: 'fixture' } });
     handles.push(handle);
@@ -70,7 +71,22 @@ async function gone(list) {
   };
   const run = async (handle, line) => ctx.commands.execute(handle.agent, line, [], new AbortController().signal);
   const call = async (handle, tool = 'research_status', args = {}) => {
-    const r = await ctx.tools.execute({ callId: 'fixture-' + (++serial), name: 'mcp__math-research-ledger__' + tool, arguments: args, agent: handle.agent, signal: new AbortController().signal });
+    const id = 'fixture-' + (++serial);
+    const name = 'mcp__math-research-ledger__' + tool;
+    const agent = handle.agent;
+    const signal = new AbortController().signal;
+    if (!ctx.tools.schemas) {
+      const { results } = await ctx.tools.execute({
+        calls: [{ type: 'tool-call', id, name, arguments: JSON.stringify(args) }], agent, signal,
+      });
+      const [{ result }] = results;
+      const text = result.content.find(block => block.type === 'text')?.text;
+      assert(text, 'Expected a JSON text result from the MCP tool');
+      const payload = JSON.parse(text);
+      if (result.isError) assert(payload.error?.code, 'Expected a structured MCP failure');
+      return payload;
+    }
+    const r = await ctx.tools.execute({ callId: id, name, arguments: args, agent, signal });
     if (r.value?.structuredContent) return r.value.structuredContent;
     if (r.isError && r.error?.message) {
       const payload = JSON.parse(r.error.message);
@@ -82,10 +98,13 @@ async function gone(list) {
   const live = () => launches.filter(p => p.child.exitCode === null && p.child.signalCode === null);
   const plugin = require('./host-plugin/index.cjs');
   async function boot() {
-    for (const n of ['dsh-session', 'dsh-agent', 'dsh-llm', 'dsh-system-prompt', 'dsh-tools', 'dsh-session-projection', 'dsh-subprocess-local', 'dsh-commands']) await ctx.plugin((await load(n)).default, {});
+    const sessionData = fs.existsSync(path.join(modules, '@deepseek-ai', 'dsh-session-data-persisted/package.json'));
+    for (const n of [sessionData ? 'dsh-session-store' : 'dsh-session', 'dsh-agent', 'dsh-llm', 'dsh-system-prompt', 'dsh-tools', 'dsh-session-projection', 'dsh-subprocess-local', 'dsh-commands']) await ctx.plugin((await load(n)).default, {});
+    if (sessionData) await ctx.plugin(await load('dsh-tool-registry-native'), {});
     const persistence = await load('dsh-session-persistence-jsonl');
     await ctx.plugin(persistence, { root: path.join(base, 'sessions'), compression: 'none' });
-    await ctx.plugin((await load('dsh-agent-loop')).default, { agents: [], maxParallelToolCalls: 10 });
+    if (sessionData) await ctx.plugin((await load('dsh-session-data-persisted')).default, {});
+    await ctx.plugin((await load('dsh-agent-loop')).default, { maxParallelToolCalls: 10 });
     host = await ctx.plugin(plugin, { python });
   }
   try {
@@ -143,7 +162,7 @@ async function gone(list) {
     record('no_ancestor_search', { parent_ledger: 'default-B', child_tools: 0, child_python_processes: 0, child_state_created: false });
 
     // Global registration holds no Ledger tools for any Agent by default.
-    assert.deepEqual(ctx.tools.schemas().map(t => t.name).filter(n => n.startsWith('mcp__math-research-ledger__')), []);
+    assert.deepEqual(names(), []);
     record('global_tools_absent', { global_ledger_tools: 0, host_still_loaded: true });
 
     if (realWorkspace) {

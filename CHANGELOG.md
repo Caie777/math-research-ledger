@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.5.5] - 2026-12-21
+
+- Support DSH 0.3.0-rc.4 while retaining DSH 0.2.x compatibility. The isolated
+  Host smoke test follows DSH's SessionData and native tool-registry APIs on 0.3.
+- Keep the same npm update channel and pin managed Python to
+  `math-research-ledger[mcp]==1.5.5`. See the [release notes](docs/releases/v1.5.5.md).
+
 ## [1.5.4] - 2026-12-01
 
 - Document how to record dated academic background and public research findings in

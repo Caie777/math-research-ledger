@@ -1,6 +1,6 @@
 {
   "name": "dsh-math-research-ledger-host",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Recommended Agent Host plugin: workspace-gated, agent-scoped MathResearch Ledger MCP for DeepSeek Harness.",
   "license": "Apache-2.0",
   "keywords": ["dsh-plugin", "deepseek-harness", "mcp", "research"],
@@ -14,13 +14,13 @@
   "main": "index.cjs",
   "exports": {".": "./index.cjs", "./locale/*.json": "./locale/*.json"},
   "files": ["index.cjs", "activation.cjs", "runtime.cjs", "managed-runtime.cjs", "cordis.patch.yml", "locale/*.json", "README.md", "LICENSE"],
-  "engines": {"dsh": "0.2.x"},
+  "engines": {"dsh": "0.2.x || ^0.3.0-rc.4"},
   "dependencies": {"fflate": "0.8.2"},
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5",
-    "@deepseek-ai/dsh-home-paths": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5",
-    "@deepseek-ai/dsh-mcp-client": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "~3.18.5 || ~3.19.0"
+    "@deepseek-ai/dsh-agent": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5 || ^0.3.0-rc.4",
+    "@deepseek-ai/dsh-home-paths": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5 || ^0.3.0-rc.4",
+    "@deepseek-ai/dsh-mcp-client": "0.2.x || 0.2.1-rc.3 || 0.2.2-rc.5 || ^0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "~3.18.5 || ~3.19.0 || ~3.20.1"
   },
   "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}
 }
